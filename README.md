@@ -260,6 +260,24 @@ CodeZero supported analysis and development decisions. The implementation and te
 - Introduce CI/CD integration for automated infrastructure security checks.
 - Improve authentication and production security controls.
 
+## Application Screenshots
+
+### 1. Sign Up
+![Sign Up](screenshots/signup.jpg)
+
+### 2. Sign In
+![Sign In](screenshots/signin.jpg)
+
+### 3. Dashboard
+![Dashboard](screenshots/dashboard.jpg)
+
+### 4. Security Scanner
+![Security Scanner](screenshots/security-scanner.jpg)
+
+### 5. Scan History
+![Scan History](screenshots/scan-history.jpg)
+
+
 ## Author
 
 **Sahana Ravi**
