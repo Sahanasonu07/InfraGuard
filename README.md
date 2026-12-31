@@ -277,6 +277,10 @@ CodeZero supported analysis and development decisions. The implementation and te
 ### 5. Scan History
 ![Scan History](screenshots/scan-history.jpg)
 
+### 6. Scan Findings
+![Scan Findings](screenshots/scan-findings.jpg)
+
+
 
 ## Author
 
