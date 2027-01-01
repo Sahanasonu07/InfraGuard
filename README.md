@@ -317,7 +317,7 @@ CodeZero supported analysis and development decisions. Implementation and test r
 ![Security Scanner](screenshots/Security%20Scanner.jpg)
 
 ### 5. Scan History
-![Scan History](screenshots/Scan%20History.jpg)
+![Scan History](screenshots/Scan%20History%20.jpg)
 
 ### 6. Scan Findings
 ![Scan Findings](screenshots/Scan%20Findings.jpg)
