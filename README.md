@@ -2,15 +2,20 @@
 
 A MERN-based web application that analyzes AWS Terraform configurations and identifies potential cloud infrastructure security vulnerabilities. InfraGuard helps developers detect misconfigurations and understand how to remediate them before deploying infrastructure.
 
-## Project Overview
+## 🌐 Live Demo
+
+- **Frontend:** https://infraguard-psi.vercel.app
+- **Backend API:** https://infraguard-api-kqoz.onrender.com
+
+## 📌 Project Overview
 
 InfraGuard is a Cloud Security and DevSecOps analyzer built using the MERN stack. Users can upload Terraform (`.tf`) files, scan AWS infrastructure configurations, identify security risks, view severity levels, and receive remediation recommendations.
 
-The application also provides user authentication and scan history, allowing users to securely access their previous scan results.
+The application provides user authentication and scan history, allowing users to securely access their previous scan results.
 
-**Important:** InfraGuard analyzes Terraform configuration files. It does not execute Terraform commands or deploy infrastructure.
+**Note:** InfraGuard analyzes Terraform configuration files. It does not execute Terraform commands or deploy infrastructure.
 
-## Features
+## ✨ Features
 
 - User registration and login with JWT authentication.
 - Secure Terraform file upload (`.tf` only).
@@ -24,11 +29,11 @@ The application also provides user authentication and scan history, allowing use
 - File validation, error handling, and upload size restrictions.
 - Responsive dashboard for viewing scan results.
 
-## Security Checks
+## 🔐 Security Checks
 
 InfraGuard currently checks for the following AWS infrastructure risks:
 
-| Security check | Severity |
+| Security Check | Severity |
 |---|---|
 | S3 public access protection disabled | Critical |
 | Unrestricted SSH access (`0.0.0.0/0` or `::/0`) | Critical |
@@ -48,13 +53,11 @@ The prototype calculates a risk score using severity-based weights:
 
 The total score is capped at 100.
 
-## Technology Stack
+## 🛠️ Technology Stack
 
 **Frontend**
 - React.js
-- HTML5
-- CSS3
-- JavaScript
+- HTML5, CSS3, JavaScript
 - Axios
 - Vite
 - Lucide React
@@ -76,43 +79,33 @@ The total score is capped at 100.
 - Jest
 - Supertest
 - MongoDB Memory Server
-- CodeZero VS Code extension
 - Git and GitHub
 - Visual Studio Code
+- CodeZero VS Code extension
 
-## Project Architecture
+**Deployment**
+- Vercel – Frontend hosting
+- Render – Backend hosting
+- MongoDB Atlas – Cloud database
+
+## 🏗️ Project Architecture
 
 ```text
 InfraGuard/
 │
 ├── backend/
 │   ├── controllers/
-│   │   ├── authcontroller.js
-│   │   └── scanController.js
-│   │
 │   ├── middleware/
-│   │   ├── authMiddleware.js
-│   │   └── uploadMiddleware.js
-│   │
 │   ├── models/
-│   │   ├── user.js
-│   │   └── Scan.js
-│   │
 │   ├── routes/
-│   │   ├── authRoutes.js
-│   │   └── scanRoutes.js
-│   │
 │   ├── services/
 │   │   └── terraformScanner.js
-│   │
 │   ├── tests/
 │   │   ├── api.test.js
 │   │   └── terraformScanner.test.js
-│   │
 │   ├── app.js
 │   ├── server.js
-│   ├── package.json
-│   └── sample-insecure.tf
+│   └── package.json
 │
 └── frontend/
     ├── public/
@@ -126,7 +119,7 @@ InfraGuard/
         └── main.jsx
 ```
 
-## Installation and Setup
+## 🚀 Installation and Setup
 
 ### Prerequisites
 
@@ -157,19 +150,12 @@ MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_secure_random_secret
 ```
 
-Replace the placeholder values with your own MongoDB connection string and a strong secret. Never commit this file to GitHub.
+Replace the placeholder values with your own credentials. Never commit your `.env` file to GitHub.
 
 Start the backend:
 
 ```bash
-node server.js
-```
-
-Expected output:
-
-```text
-MongoDB connected successfully!
-InfraGuard server running on port 5001
+npm start
 ```
 
 ### 3. Frontend Setup
@@ -179,16 +165,58 @@ Open a second terminal:
 ```bash
 cd frontend
 npm install
+```
+
+Create a `.env` file inside the `frontend` folder:
+
+```env
+VITE_API_URL=http://localhost:5001/api
+```
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
 
-Open the application:
+Open the application at:
 
+```text
 http://localhost:5173/
+```
 
-## API Endpoints
+## ☁️ Deployment
 
-Base URL: `http://localhost:5001`
+InfraGuard is deployed using separate frontend and backend hosting services.
+
+**Frontend – Vercel**
+- Hosted as a Vite application.
+- Root directory: `frontend`.
+- Build command: `npm run build`.
+- Output directory: `dist`.
+- Environment variable: `VITE_API_URL`.
+
+**Backend – Render**
+- Hosted as a Node.js web service.
+- Root directory: `backend`.
+- Build command: `npm install`.
+- Start command: `npm start`.
+
+**Database – MongoDB Atlas**
+- Stores user accounts and scan history.
+- Backend connects to the cloud database using the `MONGO_URI` environment variable.
+
+Keep database credentials and JWT secrets in the backend hosting environment. Never expose them in frontend environment variables or commit them to GitHub.
+
+**Note:** Render's free service may take some time to respond after periods of inactivity.
+
+## 🔗 API Endpoints
+
+Backend base URL:
+
+```text
+https://infraguard-api-kqoz.onrender.com
+```
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -201,11 +229,11 @@ Protected scan endpoints require a valid JWT Bearer token.
 
 The upload endpoint accepts a multipart form-data field named `file`.
 
-## Testing
+## 🧪 Testing
 
-Automated tests are implemented using Jest and Supertest.
+Automated backend tests are implemented using Jest and Supertest.
 
-Run the backend test suite:
+Run the test suite:
 
 ```bash
 cd backend
@@ -215,34 +243,48 @@ npm test
 **Latest test results:**
 
 - Test suites passed: 2
-- Total tests passed: 18
+- Tests passed: 50
 - Failed tests: 0
 
 The tests cover API functionality and Terraform security scanning, including SSH detection, IPv4 and IPv6 public access, comments, heredoc content, AWS security rules, and risk score limits.
 
-## Sample Scan
+## ✅ Deployment Verification
+
+The deployed application was manually checked for the following features:
+
+- User registration
+- User login
+- Dashboard loading
+- Terraform security scanning
+- Scan history display
+
+The frontend and backend deployments were completed successfully.
+
+## 📂 Sample Scan
 
 A sample Terraform configuration is available at:
 
-`backend/sample-insecure.tf`
+```text
+backend/sample-insecure.tf
+```
 
 Use this file to test the scanner and view detected infrastructure security findings.
 
-## CodeZero – AI-Assisted Development Experience
+## 🤖 CodeZero – AI-Assisted Development Experience
 
 The CodeZero VS Code extension was used as an AI-assisted development and code-review tool during the project.
 
 Activities performed:
 
-1. **Repository exploration:** Used CodeZero to explore the project structure and understand the existing application architecture.
-2. **Security scanner review:** Used CodeZero to review Terraform SSH detection and identify a potential false-positive scenario involving multiple ingress blocks.
-3. **Security edge cases:** Used CodeZero recommendations to investigate IPv6 public access detection and port-specific matching.
-4. **Test planning:** Used CodeZero to identify missing test scenarios, including comments, heredoc content, and risk score boundaries.
-5. **Independent verification:** Reviewed and applied the necessary changes manually, then ran the Jest test suite to verify the results.
+1. Repository exploration and understanding the project architecture.
+2. Reviewing Terraform SSH detection and investigating false-positive scenarios involving multiple ingress blocks.
+3. Investigating IPv6 public access detection and port-specific matching.
+4. Identifying missing test scenarios, including comments, heredoc content, and risk score boundaries.
+5. Independently reviewing changes and running Jest tests to verify the results.
 
-CodeZero supported analysis and development decisions. The implementation and test results were independently reviewed and verified.
+CodeZero supported analysis and development decisions. Implementation and test results were independently reviewed and verified.
 
-## Current Limitations
+## ⚠️ Current Limitations
 
 - The scanner uses custom Terraform text and block parsing rather than a complete HCL parser.
 - Complex Terraform expressions and uncommon syntax may not be fully interpreted.
@@ -251,7 +293,7 @@ CodeZero supported analysis and development decisions. The implementation and te
 - The upload limit is 1 MB per file.
 - JWT authentication currently uses browser local storage, which is a limitation for production security.
 
-## Future Enhancements
+## 🔮 Future Enhancements
 
 - Integrate a complete Terraform HCL parser.
 - Expand AWS security rules and resource coverage.
@@ -260,37 +302,35 @@ CodeZero supported analysis and development decisions. The implementation and te
 - Introduce CI/CD integration for automated infrastructure security checks.
 - Improve authentication and production security controls.
 
-## Application Screenshots
+## 📸 Application Screenshots
 
 ### 1. Sign Up
-![Sign Up](Signup.jpg)
+![Sign Up](./screenshots/Signup.jpg)
 
 ### 2. Sign In
-![Sign In](Signin.jpg)
+![Sign In](./screenshots/Signin.jpg)
 
 ### 3. Dashboard
-![Dashboard](Dashboard.jpg)
+![Dashboard](./screenshots/Dashboard.jpg)
 
 ### 4. Security Scanner
-![Security Scanner](Security%20Scanner.jpg)
+![Security Scanner](./screenshots/Security%20Scanner.jpg)
 
 ### 5. Scan History
-![Scan History](Scan%20History%20.jpg)
+![Scan History](./screenshots/Scan%20History.jpg)
 
 ### 6. Scan Findings
-![Scan Findings](Scan%20Findings.jpg)
+![Scan Findings](./screenshots/Scan%20Findings.jpg)
 
-
-## Author
+## 👩‍💻 Author
 
 **Sahana Ravi**
 
-GitHub: https://github.com/Sahanasonu07
-
-LinkedIn: https://linkedin.com/in/sahanaravi07
+- GitHub: https://github.com/Sahanasonu07
+- LinkedIn: https://linkedin.com/in/sahanaravi07
 
 ---
 
 **Project:** InfraGuard – Cloud Infrastructure Security & DevSecOps Analyzer
 
-**Status:** Development and testing completed for the current prototype.
+**Status:** Developed, tested, and deployed.
