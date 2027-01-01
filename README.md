@@ -305,22 +305,22 @@ CodeZero supported analysis and development decisions. Implementation and test r
 ## 📸 Application Screenshots
 
 ### 1. Sign Up
-![Sign Up](screenshots/signup.jpg)
+![Sign Up](screenshots/Signup.jpg)
 
 ### 2. Sign In
-![Sign In](screenshots/signin.jpg)
+![Sign In](screenshots/Signin.jpg)
 
 ### 3. Dashboard
-![Dashboard](screenshots/dashboard.jpg)
+![Dashboard](screenshots/Dashboard.jpg)
 
 ### 4. Security Scanner
-![Security Scanner](screenshots/security-scanner.jpg)
+![Security Scanner](screenshots/Security%20Scanner.jpg)
 
 ### 5. Scan History
-![Scan History](screenshots/scan-history.jpg)
+![Scan History](screenshots/Scan%20History.jpg)
 
 ### 6. Scan Findings
-![Scan Findings](screenshots/Scan-findings.jpg)
+![Scan Findings](screenshots/Scan%20Findings.jpg)
 
 ## 👩‍💻 Author
 
